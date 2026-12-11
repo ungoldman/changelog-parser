@@ -39,6 +39,8 @@ Maintained with 100% test coverage, verified on Linux, macOS, and Windows across
 
 ## Install
 
+Requires Node.js 22.12 or newer.
+
 ```
 npm install changelog-parser
 ```
@@ -99,11 +101,11 @@ interface ChangelogOptions {
 There is also a command-line interface available.
 
 ```shell
-npx changelog-parser <path-to-changelog.md> # invoke with npx
+npx changelog-parser ./CHANGELOG.md # invoke with npx
 npm install -g changelog-parser # or install globally
 ```
 
-This installs a program called `changelog-parser` that you simply pass a `CHANGELOG.md` file.
+If you install it globally, pass a `CHANGELOG.md` file to `changelog-parser`.
 
 ```
 changelog-parser path/to/CHANGELOG.md
@@ -118,7 +120,7 @@ Alternately you can run it without arguments and it will look for a `CHANGELOG.m
 As of v4.0.0 this package is ESM-only. The API and output are otherwise unchanged.
 
 - **ESM**: `import parseChangelog from 'changelog-parser'`, or the named `import { parseChangelog }`.
-- **CommonJS**: a bare `require('changelog-parser')` no longer returns the function. On Node 22.12+, where `require()` of an ES module is supported, use `const { parseChangelog } = require('changelog-parser')`. On older Node, use a dynamic `import()`. Node 22.12+ is only needed for this path.
+- **CommonJS**: a bare `require('changelog-parser')` no longer returns the function. On Node 22.12+, where `require()` of an ES module is supported, use `const { parseChangelog } = require('changelog-parser')`. You can also use a dynamic `import()` from CommonJS. The package requires Node.js 22.12 or newer in either case.
 - `body` and `description` are now always joined with `\n` rather than the OS line ending, so output no longer varies by platform.
 
 ## Output
