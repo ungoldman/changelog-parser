@@ -85,12 +85,14 @@ test('omits description when there is none', async () => {
   assert.ok(!('description' in result))
 })
 
-test('does not duplicate a repeated subheading within a version', async () => {
+test('groups items under a repeated subheading after an intervening section', async () => {
   const result = await parseChangelog({
-    text: '# t\n\n## 1.0.0\n\n### Added\n- a\n\n### Added\n- b\n',
+    text: '# t\n\n## 1.0.0\n\n### Added\n- a\n\n### Fixed\n- c\n\n### Added\n- b\n',
     removeMarkdown: false
   })
   assert.deepStrictEqual(result.versions[0].parsed.Added, ['- a', '- b'])
+  assert.deepStrictEqual(result.versions[0].parsed.Fixed, ['- c'])
+  assert.deepStrictEqual(result.versions[0].parsed._, ['- a', '- c', '- b'])
 })
 
 test('ignores HTML comments (#33)', async () => {

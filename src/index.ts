@@ -284,6 +284,8 @@ function handleLine(
 
     if (!state.current.parsed[key]) {
       state.current.parsed[key] = []
+    }
+    if (key !== '_' && Object.hasOwn(state.current.parsed, key)) {
       state.activeSubhead = key
     }
   }
